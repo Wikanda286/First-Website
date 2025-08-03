@@ -63,6 +63,29 @@ function prevSlide() {
     showSlide(slideIndex - 1);
 }
 
+// Auto-rotate carousel
+let carouselInterval;
+
+function startCarousel() {
+    carouselInterval = setInterval(() => {
+        nextSlide();
+    }, 3000); // 3 detik
+}
+
+function stopCarousel() {
+    clearInterval(carouselInterval);
+}
+
+// Pause carousel when hovering
+document.querySelector('.certificate-carousel').addEventListener('mouseenter', stopCarousel);
+document.querySelector('.certificate-carousel').addEventListener('mouseleave', startCarousel);
+
+window.addEventListener('load', () => {
+    createStars();
+    drawConnections();
+    startCarousel(); // Tambahkan ini
+});
+
 /**
  * Create falling stars animation
  */
@@ -130,3 +153,18 @@ window.addEventListener('load', () => {
 
 // Redraw connections when window is resized
 window.addEventListener('resize', drawConnections);
+
+function showSlide(n) {
+    let slides = document.querySelectorAll('.carousel-item');
+    slides.forEach((s, i) => {
+        s.classList.remove('active');
+    });
+    
+    // Wrap around if at beginning or end
+    slideIndex = (n + slides.length) % slides.length;
+    slides[slideIndex].classList.add('active');
+    
+    // Reset auto-rotate timer
+    stopCarousel();
+    startCarousel();
+}

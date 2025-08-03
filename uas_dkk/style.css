@@ -320,15 +320,6 @@ button:hover {
     100% { transform: translateY(100vh) translateX(50px); opacity: 0; }
 }
 
-/* Certificate Carousel Styles */
-.certificate-carousel {
-    position: relative;
-    max-width: 900px;
-    margin: 40px auto;
-    overflow: hidden;
-    padding: 0 40px;
-}
-
 .carousel-item {
     display: none;
     align-items: center;
@@ -358,6 +349,13 @@ button:hover {
     margin-bottom: 10px;
     text-shadow: 0 0 5px cyan;
 }
+.certificate-carousel {
+    position: relative;
+    max-width: 900px;
+    margin: 40px auto;
+    overflow: hidden;
+    padding: 0 40px;
+}
 
 .carousel-btn {
     position: absolute;
@@ -380,13 +378,37 @@ button:hover {
 }
 
 .carousel-btn.next {
-    right: 50px;
+    right: 10px; /* Diubah dari 50px ke 10px untuk mobile */
 }
 
 .carousel-btn:hover {
     background: cyan;
     color: black;
     transform: translateY(-50%) scale(1.1);
+}
+
+/* Mobile Responsive Styles */
+@media (max-width: 768px) {
+    .certificate-carousel {
+        padding: 0 30px; /* Kurangi padding untuk memberi ruang lebih */
+    }
+    
+    .carousel-btn {
+        font-size: 24px; /* Perkecil ukuran tombol */
+        padding: 6px 12px;
+    }
+    
+    .carousel-btn.prev {
+        left: 5px;
+    }
+    
+    .carousel-btn.next {
+        right: 5px;
+    }
+    
+    .carousel-item img {
+        max-width: 80%; /* Gambar lebih kecil di mobile */
+    }
 }
 
 @keyframes fade {
