@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Web</title>
+    <!-- Link to external CSS file -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Header with navigation -->
+    <header>
+        <h1>My First Web</h1>
+        <div class="burger" onclick="toggleMenu(this)">
+            <span></span><span></span><span></span>
+        </div>
+        <nav>
+            <a href="#" class="active" onclick="showPage('home',this)">Beranda</a>
+            <a href="#" onclick="showPage('about',this)">Tentang</a>
+            <a href="#" onclick="showPage('skills',this)">Skill</a>
+            <a href="#" onclick="showPage('gallery',this)">Galeri</a>
+        </nav>
+    </header>
+
+    <!-- Home Page Section -->
+    <section id="home" class="page active-page">
+        <h2>Selamat Datang di Website Saya</h2>
+        <img src="assets/IMG-20250731-WA0002.jpg" alt="Foto Saya">
+        <p>Halo, terima kasih sudah berkunjung!</p>
+        <p>Saya memilih tema <span class="highlight">galaxy</span> karena saya seorang <span class="highlight">introvert</span> yang nyaman menikmati kesendirian, seperti berada di luar angkasa yang tenang dan luas.</p>
+        <button onclick="showPage('about',document.querySelector('nav a:nth-child(2)'))">Ke Halaman Berikutnya</button>
+    </section>
+
+    <!-- About Page Section -->
+    <section id="about" class="page">
+        <h2 class="about-title">Tentang Saya</h2>
+        <div class="about-container">
+            <p>Halo, perkenalkan nama saya <span class="highlight">Muhamad Wikanda Mulyono</span>, tapi teman-teman biasanya memanggil saya <span class="highlight">Kaka</span>. Saat ini saya adalah <span class="highlight">mahasiswa baru di Universitas Dian Nuswantoro (Udinus)</span>, Fakultas Ilmu Komputer, Prodi Teknik Informatika, dan sedang menjalani masa matrikulasi. Senang bertemu denganmu!</p>
+            <p>Saya adalah seorang <span class="highlight">introvert</span> yang lebih suka menghabiskan waktu sendirian. Biasanya, saya betah di rumah—baik untuk <span class="highlight">bermain game</span> maupun <span class="highlight">mengeksplor hal-hal baru</span> yang saya sukai.</p>
+            <p>Bagi sebagian orang, keseharianku mungkin terlihat sederhana: <span class="highlight">di rumah, bermain game, dan belajar hal baru</span>. Namun buatku, <span class="highlight">kesederhanaan inilah yang membuatku bahagia</span> dan merasa nyaman dengan diriku sendiri.</p>
+        </div>
+        <button onclick="showPage('skills',document.querySelector('nav a:nth-child(3)'))">Ke Halaman Skill</button>
+    </section>
+
+    <!-- Skills Page Section -->
+    <section id="skills" class="page">
+        <h2>Skill</h2>
+        <p>Beberapa kemampuan yang saya miliki</p>
+        
+        <div class="constellation-container">
+            <!-- Programming Skills Constellation -->
+            <div class="constellation" data-category="programming">
+                <div class="constellation-header">
+                    <svg class="constellation-icon" viewBox="0 0 24 24">
+                        <path d="M3 3h18v18H3V3zm16 16V5H5v14h14zM8 7h2v4h4v2H8v-6z"/>
+                    </svg>
+                    <h3>Programming</h3>
+                </div>
+                <div class="stars">
+                    <!-- Flutter Skill -->
+                    <div class="star-skill" data-skill="Flutter">
+                        <svg viewBox="0 0 24 24">
+                            <path fill="#02569B" d="M12 12L3 3h18l-9 9zm0 0l9 9H3l9-9zm0 0l-2-2-7 7h18l-9-9z"/>
+                        </svg>
+                        <div class="skill-desc">
+                            <strong>Flutter</strong>
+                            <p>Membangun aplikasi mobile untuk iOS dan Android</p>
+                        </div>
+                    </div>
+                    
+                    <!-- HTML Skill -->
+                    <div class="star-skill" data-skill="HTML">
+                        <svg viewBox="0 0 24 24">
+                            <path fill="#E34F26" d="M4.136 3.012h15.729L17.5 19.293l-5.492 1.747-5.555-1.757L4.136 3.012zm2.066 2.193l1.525 12.038 3.383 1.088 3.453-1.086 1.268-10.04H6.202zm3.1 3.24h5.39l-.173 2.215H9.511l-.346 4.232 2.836.926.02-.006 2.842-.914.348-4.229h-2.8l.173-2.224z"/>
+                        </svg>
+                        <div class="skill-desc">
+                            <strong>HTML5</strong>
+                            <p>Struktur dasar website modern</p>
+                        </div>
+                    </div>
+                    
+                    <!-- CSS Skill -->
+                    <div class="star-skill" data-skill="CSS">
+                        <svg viewBox="0 0 24 24">
+                            <path fill="#1572B6" d="M4.192 3.143h15.616l-1.42 16.034-6.404 1.812-6.369-1.813L4.192 3.143zM16.9 6.424l-9.8-.002.158 1.949 7.529.002-.189 2.02H9.66l.179 1.913h4.597l-.272 2.62-2.164.598-2.197-.603-.141-1.569h-1.94l.216 2.867L12 17.484l3.995-1.137.905-9.923z"/>
+                        </svg>
+                        <div class="skill-desc">
+                            <strong>CSS</strong>
+                            <p>Styling dan layout website</p>
+                        </div>
+                    </div>
+                    
+                    <!-- JavaScript Skill -->
+                    <div class="star-skill" data-skill="JavaScript">
+                        <svg viewBox="0 0 24 24">
+                            <path fill="#F7DF1E" d="M3 3h18v18H3V3zm16 16V5H5v14h14zM7.5 7.5h2v2h-2v-2zm8 0h2v2h-2v-2zm-8 8h2v2h-2v-2zm8 0h2v2h-2v-2z"/>
+                        </svg>
+                        <div class="skill-desc">
+                            <strong>JavaScript</strong>
+                            <p>Logika dan interaksi website</p>
+                        </div>
+                    </div>
+                    
+                    <!-- C# Skill -->
+                    <div class="star-skill" data-skill="C#">
+                        <svg viewBox="0 0 24 24">
+                            <path fill="#239120" d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 14H9V8h2v8zm4 0h-2V8h2v8z"/>
+                        </svg>
+                        <div class="skill-desc">
+                            <strong>C#</strong>
+                            <p>Pengembangan aplikasi .NET</p>
+                        </div>
+                    </div>
+
+                    <!-- Kotlin Skill -->
+                    <div class="star-skill" data-skill="Kotlin">
+                        <svg viewBox="0 0 24 24">
+                            <path fill="#7F52FF" d="M2 2h20v20H2V2zm18 18V4H4v16h16zM7 7h2v2H7V7zm8 0h2v2h-2V7zm-8 8h2v2H7v-2zm8 0h2v2h-2v-2z"/>
+                        </svg>
+                        <div class="skill-desc">
+                            <strong>Kotlin</strong>
+                            <p>Pengembangan Android native</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Design Skills Constellation -->
+            <div class="constellation" data-category="design">
+                <div class="constellation-header">
+                    <svg class="constellation-icon" viewBox="0 0 24 24">
+                        <path fill="#F24E1E" d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8z"/>
+                        <circle fill="#F24E1E" cx="12" cy="12" r="5"/>
+                    </svg>
+                    <h3>Design</h3>
+                </div>
+                <div class="stars">
+                    <!-- Figma Skill -->
+                    <div class="star-skill" data-skill="Figma">
+                        <svg viewBox="0 0 24 24">
+                            <path fill="#0ACF83" d="M12 12a4 4 0 100-8 4 4 0 000 8zm0 0a4 4 0 014 4v4a4 4 0 11-8 0v-4a4 4 0 014-4z"/>
+                        </svg>
+                        <div class="skill-desc">
+                            <strong>Figma</strong>
+                            <p>Desain UI/UX sederhana</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Canva Skill -->
+                    <div class="star-skill" data-skill="Canva">
+                        <svg viewBox="0 0 24 24">
+                            <path fill="#00C4CC" d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8z"/>
+                            <path fill="#00C4CC" d="M12 8c-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4-1.79-4-4-4z"/>
+                        </svg>
+                        <div class="skill-desc">
+                            <strong>Canva</strong>
+                            <p>Desain grafis kreatif</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Tools Constellation -->
+            <div class="constellation" data-category="tools">
+                <div class="constellation-header">
+                    <svg class="constellation-icon" viewBox="0 0 24 24">
+                        <path fill="#007ACC" d="M21 5h-4V3h-2v2h-4V3h-2v2H5v2h14v10H5v2h16V5zM3 9v10h18V9H3z"/>
+                    </svg>
+                    <h3>Tools</h3>
+                </div>
+                <div class="stars">
+                    <!-- VS Code Skill -->
+                    <div class="star-skill" data-skill="VS Code">
+                        <svg viewBox="0 0 24 24">
+                            <path fill="#007ACC" d="M22 12l-7-7v4H5v6h10v4l7-7z"/>
+                        </svg>
+                        <div class="skill-desc">
+                            <strong>VS Code</strong>
+                            <p>Editor kode utama</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Visual Studio Skill -->
+                    <div class="star-skill" data-skill="Visual Studio">
+                        <svg viewBox="0 0 24 24">
+                            <path fill="#5C2D91" d="M17 8.5l4 3.5-4 3.5V8.5z"/>
+                            <path fill="#5C2D91" d="M9 15v3l-4-3.5L9 11v3h8V8l4 3.5-4 3.5V15H9z"/>
+                        </svg>
+                        <div class="skill-desc">
+                            <strong>Visual Studio</strong>
+                            <p>IDE pengembangan .NET seperti Windows Forms</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Android Studio Skill -->
+                    <div class="star-skill" data-skill="Android Studio">
+                        <svg viewBox="0 0 24 24">
+                            <path fill="#3DDC84" d="M3 3h18v18H3V3zm16 16V5H5v14h14zM8 7h2v4h4v2H8v-6z"/>
+                            <path fill="#3DDC84" d="M16 17h2v2h-2zM12 17h2v2h-2zM8 17h2v2H8z"/>
+                        </svg>
+                        <div class="skill-desc">
+                            <strong>Android Studio</strong>
+                            <p>IDE pengembangan Android</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <button onclick="showPage('gallery',document.querySelector('nav a:nth-child(4)'))">Ke Halaman Galeri</button>
+    </section>
+
+    <!-- Gallery Page Section -->
+    <section id="gallery" class="page">
+        <h2>Galeri & Portofolio</h2>
+        <div class="certificate-carousel">
+            <div class="carousel-item active">
+                <img src="assets/IMG-20250729-WA0003.jpg" alt="Sertifikat">
+                <div class="certificate-info">
+                    <h4>Juara 1 LKS IT Software Solution for Business Kab. Kendal 2024</h4>
+                    <p>Meraih juara 1 lomba kompetensi siswa tingkat kabupaten tahun 2024.</p>
+                </div>
+            </div>
+            <div class="carousel-item">
+                <img src="assets/IMG-20250729-WA0004.jpg" alt="Sertifikat">
+                <div class="certificate-info">
+                    <h4>Juara 1 LKS IT Software Solution for Business Kab. Kendal 2025</h4>
+                    <p>Meraih juara 1 lomba kompetensi siswa tingkat kabupaten tahun 2025.</p>
+                </div>
+            </div>
+            <button class="carousel-btn prev" onclick="prevSlide()">&#10094;</button>
+            <button class="carousel-btn next" onclick="nextSlide()">&#10095;</button>
+        </div>
+
+        <div class="gallery-row">
+            <h3>Software / Aplikasi</h3>
+            <div class="gallery-item">
+                <img src="assets/unnamed.webp" alt="Aplikasi di Playstore 1">
+                <div class="gallery-caption">
+                    <h4>SISWAPEDIA</h4>
+                    <p>Aplikasi Absensi Digital Siswa SMKN 3 Kendal.</p>
+                    <a href="https://play.google.com/store/apps/details?id=com.smk3.siswapedi" target="_blank" class="playstore-btn">Buka di Playstore</a>
+                </div>
+            </div>
+        </div>
+
+        <button onclick="showPage('home',document.querySelector('nav a:nth-child(1)'))">Kembali ke Beranda</button>
+    </section>
+
+    <!-- Footer Section -->
+    <footer>
+        <p>© 2025 WIKANDA / A11.2025.16262</p>
+        <div class="social-icons">
+            <a href="https://instagram.com/m.wikanda_" target="_blank" aria-label="Instagram" data-tooltip="Instagram">
+                <svg viewBox="0 0 24 24">
+                    <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+                </svg>
+            </a>
+            <a href="mailto:111202516262@mhs.dinus.ac.id" aria-label="Email" data-tooltip="Email">
+                <svg viewBox="0 0 24 24">
+                    <path d="M12 12.713l-11.985-9.713h23.97l-11.985 9.713zm0 2.574l-12-9.725v15.438h24v-15.438l-12 9.725z"/>
+                </svg>
+            </a>
+            <a href="https://wa.me/6281234567890" target="_blank" aria-label="WhatsApp" data-tooltip="WhatsApp">
+                <svg viewBox="0 0 24 24">
+                    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+                </svg>
+            </a>
+            <a href="https://linkedin.com/in/muhamad-wikanda-mulyono-61aa44377" target="_blank" aria-label="LinkedIn" data-tooltip="LinkedIn">
+                <svg viewBox="0 0 24 24">
+                    <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
+                </svg>
+            </a>
+        </div>
+    </footer>
+
+    <!-- Link to external JavaScript file -->
+    <script src="script.js"></script>
+</body>
+</html>
